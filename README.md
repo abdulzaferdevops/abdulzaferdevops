@@ -96,7 +96,8 @@ GitHub → Jenkins → Docker → Oracle Linux app server on OCI. Each lab is a 
 | [`jenkins-pr-checks-security-gates`](https://github.com/abdulzaferdevops/jenkins-pr-checks-security-gates) | 5 parallel PR gates (tests, gitleaks, bandit, Trivy, hadolint) reported as required GitHub status checks; protected `main`; gates run on a copy, never with Jenkins' secrets | ✅ Done |
 | [`jenkins-config-as-code`](https://github.com/abdulzaferdevops/jenkins-config-as-code) | Jenkins as code (pinned image, 102 pinned plugins, CasC + Job DSL, CI boot test); daily AES-256 backups to OCI Object Storage via write-only link with 7-day retention; restore drill: 19 s to a working controller | ✅ Done |
 | `cicd-observability-oci` | OCI Logging, Monitoring and Alarms for deploys (needs a personal tenancy; not built) | Planned |
-| "The OCI lab environment was decommissioned after the series; each repo's README records the measured results." | | |
+
+*The OCI lab environment was decommissioned after the series; each repo's README records the measured results.*
 
 ## Docker Labs
 
