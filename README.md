@@ -1,92 +1,146 @@
-# jenkins-config-as-code
+<!--
+  github.com/abdulzaferdevops/abdulzaferdevops
+  Alternative taglines (swap into the italic line under the banner):
+  1. OCI architecture for regulated workloads: hub-and-spoke networks, hybrid identity, cross-region DR.
+  2. I design and run Oracle Cloud Infrastructure for banking-grade workloads: segmented, recoverable, observable.
+  3. 15+ years of infrastructure, now building OCI landing zones for regulated, hybrid enterprise estates.
+-->
 
-The Jenkins controller behind the CI/CD labs, rebuilt from code. A pinned image, a pinned
-plugin list, the whole system configuration as YAML and every job as Job DSL, all in Git,
-with no secrets in the repository. Daily encrypted backups go to OCI Object Storage, and a
-restore drill proves the two together bring Jenkins back.
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:C74634&height=190&section=header&text=Abdul%20Zafer&fontSize=46&fontColor=ffffff&fontAlignY=36&desc=Senior%20Oracle%20Cloud%20Infrastructure%20Engineer&descSize=18&descAlignY=58" alt="Abdul Zafer, Senior Oracle Cloud Infrastructure Engineer" width="100%" />
+</p>
 
-Lab 9 of a series of CI/CD labs on OCI (GitHub · Jenkins · Docker · Oracle Linux).
+<p align="center"><b>OCI Architect · Multi-Cloud &amp; Hybrid Infrastructure · Muscat, Oman</b></p>
 
-## What is in the repository
+<p align="center"><i>OCI architecture for regulated workloads: hub-and-spoke networks, hybrid identity, cross-region DR.</i></p>
 
-| Path | What it holds |
+<p align="center">
+  <a href="https://www.linkedin.com/in/abdulzafer2004"><img src="https://img.shields.io/badge/LinkedIn-abdulzafer2004-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+  <a href="mailto:abdulzafer.devops@gmail.com"><img src="https://img.shields.io/badge/Email-Get_in_touch-C74634?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
+
+## About
+
+I'm a Senior OCI Engineer at **Rihal**, designing and maintaining Oracle Cloud Infrastructure hub-and-spoke network architectures for enterprise customers. I have 15+ years across infrastructure, virtualisation and cloud, from running VMware and Hyper-V estates to hands-on OCI delivery for regulated banking workloads. The problems I solve: landing workloads in OCI without breaking hybrid connectivity or identity, keeping network blast radius small, and building cross-region DR that is tested rather than assumed. Most of my work sits in hybrid estates spanning on-premises, OCI and Azure.
+
+## Currently
+
+- **Day job:** OCI hub-and-spoke network architectures for enterprise customers at Rihal.
+- **Building to learn:** Docker on OCI (supply-chain security, Vault secrets, Container Instances) · Kubernetes on OKE (Workload Identity, GitOps, autoscaling) · a reusable Terraform module library for OCI.
+- **Open to:** Staff / Principal OCI Engineer · Platform Engineering · Cloud Architect roles. Based in Muscat; open to GCC, remote or relocation.
+- **Latest certification:** OCI 2026 Certified Architect Associate (10/2026).
+
+## Skills
+
+<!-- OCI services have patchy logo coverage in badge sets, so OCI-specific services are plain text. Badges are kept for tools with reliable logos. -->
+
+| Area | Stack |
 |:--|:--|
-| `Dockerfile` | Official Jenkins LTS **2.541.3** (Java 17) + Docker CLI/buildx from the pinned `docker:29.9.1-cli` image |
-| `plugins.txt` | All 102 plugins pinned to the exact versions running on the controller |
-| `casc/jenkins.yaml` | Configuration as Code: security, global variables, credentials (as `${PLACEHOLDERS}`), GitHub webhook settings, the `ci-labs` trusted library |
-| `casc/jobs.groovy` | Job DSL: the eight lab pipeline jobs and the Lab 8 multibranch job |
-| `scripts/boot-test.sh` | Boots the image with dummy secrets and checks the jobs and credentials it ends up with |
-| `scripts/jenkins_backups.py` | Object Storage side (run from a laptop with the OCI SDK): bucket, retention, lifecycle, upload and restore links |
-| `scripts/setup_backup.sh` | Installs the daily encrypted backup and its systemd timer on the Jenkins host |
-| `scripts/restore_drill.sh` | Rebuilds a second Jenkins from the image and the latest backup, runs a pipeline, times it |
-| `Jenkinsfile` | CI for all of the above |
+| **Cloud & OCI** | ![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-C74634?style=for-the-badge) ![OKE](https://img.shields.io/badge/OKE-C74634?style=for-the-badge&logo=kubernetes&logoColor=white) ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge) ![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge)<br>![Oracle Linux](https://img.shields.io/badge/Oracle_Linux-C74634?style=for-the-badge) ![RHEL](https://img.shields.io/badge/RHEL-EE0000?style=for-the-badge&logo=redhat&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white) ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D4?style=for-the-badge)<br>Landing zones · Compartments · OCI Functions · API Gateway · Container Registry · Container Instances · Instance configurations & autoscaling |
+| **Networking & Connectivity** | Hub-and-spoke · VCN · Subnets · Route tables · NSGs · Security lists · OCI Network Firewall<br>DRG transit routing · LPG / RPC peering · Site-to-Site IPSec VPN · FastConnect · BGP · Load Balancers · WAF · Hybrid DNS (private views, resolvers) |
+| **Security & Governance** | OCI IAM / IDCS Identity Domains · Policies · Dynamic groups · Federation & SSO with Azure AD and on-premises AD · SAML / OAuth2 · MFA · RBAC<br>Cloud Guard · Security Zones · Vault · Certificates · Vulnerability Scanning · CIS hardening |
+| **Migration & DR** | ![VMware vSphere](https://img.shields.io/badge/VMware_vSphere-607078?style=for-the-badge) ![Hyper-V](https://img.shields.io/badge/Hyper--V-0078D4?style=for-the-badge)<br>On-premises → OCI lift-and-shift · Native OCI backup · Cross-region DR · Full Stack Disaster Recovery |
+| **Observability** | Monitoring · Alarms · Notifications · Logging · Logging Analytics · Service Connector Hub · APM |
+| **IaC & Automation** | ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white) ![OCI Resource Manager](https://img.shields.io/badge/OCI_Resource_Manager-C74634?style=for-the-badge) ![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)<br>![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Podman](https://img.shields.io/badge/Podman-892CA0?style=for-the-badge&logo=podman&logoColor=white) ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)<br>CI/CD · Docker Compose · Trivy · Cosign · SBOM |
 
-## Secrets stay out of Git
+## Selected work
 
-`jenkins.yaml` refers to secrets by name only. At start-up, Configuration as Code reads each
-`${NAME}` from a file of that name in `/run/secrets`, mounted read-only from the host:
+<!-- Employer name removed: "a GCC bank" is used throughout.
+     Muscat + "bank" + exact dates + LinkedIn may still identify the employer; drop the dates if that matters.
+     Add outcome numbers (downtime, RTO/RPO, mailbox counts) here when you can publish them. -->
 
-| File in `/run/secrets` | Used for |
-|:--|:--|
-| `JENKINS_ADMIN_PASSWORD` | local `admin` user |
-| `APP_SERVER_DEPLOY_KEY` | `app-server-deploy` SSH key (Labs 1–3, 5, 7) |
-| `GITHUB_WEBHOOK_SECRET` | `github-webhook-secret`, webhook signature check |
-| `OCIR_USERNAME`, `OCIR_PASSWORD`, `OCIR_NAMESPACE` | `ocir-push` and the `OCIR_NAMESPACE` variable (Labs 4, 5, 7) |
-| `GITHUB_PR_CHECKS_TOKEN` | `github-pr-checks` (Lab 8) |
+**1 · On-premises to OCI migration** · 04/2023 → 12/2023
+- **Problem:** A GCC bank needed 50+ critical servers and applications moved from on-premises into OCI.
+- **What I did:** Core infrastructure team member on the migration.
+- **Outcome:** 50+ critical servers and applications running on OCI.
 
-## CI: the configuration is tested before it is used
+**2 · Core banking compute platform on OCI** · 06/2024 → 04/2025
+<!-- Your brief named Temenos T24. Restore "Temenos T24 core banking" only if cleared; it helps search. -->
+- **Problem:** A regulated core banking platform needed OCI compute and networking built for high availability and security compliance.
+- **What I did:** Built Windows, Oracle Linux and Ubuntu servers; designed secure VCNs, subnets and routing with segmentation and firewall rules.
+- **Outcome:** A segmented, firewalled OCI foundation for the core banking workload.
 
-```mermaid
-flowchart LR
-  p[push] --> l[Lint<br/>hadolint, ShellCheck,<br/>plugins.txt format]
-  l --> b[Build image<br/>jenkins-ci-lab:casc-&lt;sha&gt;]
-  b --> t[Boot test<br/>dummy secrets, no network,<br/>no Docker socket]
-  t -->|9 jobs + 4 credentials<br/>exactly as declared| ok[tag casc-latest]
-```
+**3 · Virtualisation estate, 100+ VMs** · VMware vSphere and Hyper-V
+- **Problem:** A hybrid VMware / Azure / OCI estate needed its on-premises virtualisation layer to stay resilient, secure and performant.
+- **What I did:** Designed, implemented and ran vSphere and Hyper-V estates of 100+ VMs.
+- **Outcome:** The on-premises platform that hybrid and OCI workloads were built alongside.
 
-`configuration-as-code: unknown: reject` makes a mistyped or removed setting stop Jenkins
-from starting, so the boot test catches it. The test container has no network, no Docker
-socket and no volume, so it cannot touch anything real.
+<details>
+<summary><b>Earlier: hybrid identity and messaging (Microsoft 365, Exchange)</b></summary>
 
-## Backups: what the code cannot rebuild
+**4 · Hybrid Microsoft 365 E5 deployment** · 01/2024 → 04/2024
+- **Problem:** On-premises AD and Microsoft 365 needed one identity and security model.
+- **What I did:** Integrated on-premises AD with Azure AD; configured federation, Conditional Access, Intune, Defender, SSO and DLP.
+- **Outcome:** Hybrid identity with SSO and Conditional Access across on-premises and cloud.
 
-Code rebuilds the controller; it cannot rebuild build history, job state or the users
-directory. Those are backed up daily.
+**5 · Exchange on-premises to Exchange Online migration (led)** · 01/2020 → 04/2021
+- **Problem:** On-premises Exchange had to move to Exchange Online without losing mail flow or sender reputation.
+- **What I did:** Led the migration: Azure AD Connect, staged and batch moves, mail-flow cutover, SPF/DKIM/DMARC.
+- **Outcome:** Mailboxes on Exchange Online with authenticated mail flow (SPF/DKIM/DMARC).
 
-| | |
-|:--|:--|
-| Schedule | systemd timer, 02:30 Muscat (22:30 UTC) ± 15 min, catches up after downtime |
-| Content | `JENKINS_HOME` **without** what code rebuilds or is disposable: plugins, war, workspaces, caches, logs. 432 MB becomes about **13 MB** |
-| Encryption | AES-256 (OpenSSL, PBKDF2, 200 000 iterations) before upload; the passphrase is root-only on the host and kept in a password manager |
-| Transport | `PUT` through a pre-authenticated request that can **only write**: no listing, no reading, expires after 90 days. No OCI API key on the server |
-| Bucket | private; a **7-day retention rule** means nobody, including whoever holds the upload link, can delete or overwrite a backup for a week |
+</details>
 
-## Restore drill
+## CI/CD Labs
 
-`restore_drill.sh start` runs on the Jenkins host, beside the live controller, and never
-touches it:
+GitHub → Jenkins → Docker → Oracle Linux app server on OCI. Each lab is a working pipeline with tests, rollback and a write-up.
 
-1. downloads the newest backup through a **1-hour, single-object read link**, then decrypts it
-2. restores it into a **new** volume
-3. starts a second Jenkins from the CI-tested `casc-latest` image on `127.0.0.1:8081`, with
-   **placeholder credentials**, so it can run pipelines but cannot deploy or post to GitHub
-4. lists the jobs and their restored build numbers
-5. runs a real pipeline (`jenkins-shared-library`: 20 tests + ShellCheck) and times every step
+| Lab | What it demonstrates | Status |
+|:--|:--|:--|
+| [`jenkins-static-site-deploy`](https://github.com/abdulzaferdevops/jenkins-static-site-deploy) | Webhook-triggered deploys, atomic release switch, live verification, one-click rollback, least-privilege deploy user | ✅ Done |
+| [`jenkins-flask-api-pipeline`](https://github.com/abdulzaferdevops/jenkins-flask-api-pipeline) | Lint and test gates, systemd service, health check with automatic rollback | ✅ Done |
+| [`jenkins-java-app-pipeline`](https://github.com/abdulzaferdevops/jenkins-java-app-pipeline) | Maven in Docker build agents, JUnit and JaCoCo coverage gate, checksum-verified JAR artefacts, release-aware health check with automatic rollback | ✅ Done |
+| [`docker-build-push-ocir`](https://github.com/abdulzaferdevops/docker-build-push-ocir) | Multi-stage non-root image, tests inside the build, Trivy gate (fixed 4 HIGH, −36 MB), pushed to OCI Container Registry by digest | ✅ Done |
+| [`app-server-podman-deploy`](https://github.com/abdulzaferdevops/app-server-podman-deploy) | Rootless Podman + Quadlet, deploy by digest with no sudo, chained from Lab 4 for one-push CD, automatic and on-demand rollback | ✅ Done |
+| [`jenkins-shared-library`](https://github.com/abdulzaferdevops/jenkins-shared-library) | Versioned `@Library` (tag-pinned), tested shell helpers, injection-safe SSH, docs-only deploy skip; first consumer Lab 1 | ✅ Done |
+| [`blue-green-nginx-deploy`](https://github.com/abdulzaferdevops/blue-green-nginx-deploy) | Blue-green behind nginx: preview-tested idle slot, zero failed requests across 630 during the switch, 1.2 s rollback, least-privilege switch via a 2-command sudo rule | ✅ Done |
+| [`jenkins-pr-checks-security-gates`](https://github.com/abdulzaferdevops/jenkins-pr-checks-security-gates) | 5 parallel PR gates (tests, gitleaks, bandit, Trivy, hadolint) reported as required GitHub status checks; protected `main`; gates run on a copy, never with Jenkins' secrets | ✅ Done |
+| [`jenkins-config-as-code`](https://github.com/abdulzaferdevops/jenkins-config-as-code) | Jenkins as code (pinned image, 102 pinned plugins, CasC + Job DSL, CI boot test); daily AES-256 backups to OCI Object Storage via write-only link with 7-day retention; restore drill: 19 s to a working controller | ✅ Done |
+| `cicd-observability-oci` | OCI Logging, Monitoring and Alarms for deploys (needs a personal tenancy; not built) | Planned |
 
-`restore_drill.sh stop` removes the container, volume, drill secrets and read link.
+*The OCI lab environment was decommissioned after the series; each repo's README records the measured results.*
 
-## Results
+## Certifications
 
-| Check | Result |
-|:--|:--|
-| CI build `#1 f285c6c` | Image built from code; boot test passed: **9 jobs and 4 credentials exactly as declared** |
-| First backup | **12.9 MB** encrypted, uploaded through the write-only link |
-| Restore drill | **Passed**: 1 782 files restored; all 9 lab jobs back with their build history (for example Lab 5 at #9, Lab 7 at #8); proof pipeline `jenkins-shared-library #3`: **SUCCESS** |
-| Recovery time | download + decrypt **0 s**, restore **2 s**, Jenkins start-up **17 s**: **19 s to a working controller**; proof pipeline 17 s |
+<p>
+  <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=EB1550AC5B4E24CEDDC56C52F631ACB007992210F54337FAA56641749604D604"><img src="https://img.shields.io/badge/OCI_2026_Certified_Architect_Associate-C74634?style=for-the-badge" alt="OCI 2026 Certified Architect Associate" /></a>
+  <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=C581B653AA56968CC77019C84BB3275A57B51A6346DECD73D564CA14D5471690"><img src="https://img.shields.io/badge/OCI_2026_Certified_Observability_Professional-C74634?style=for-the-badge" alt="OCI 2026 Certified Observability Professional" /></a>
+  <img src="https://img.shields.io/badge/OCI_Kubernetes_Engine_Specialist-C74634?style=for-the-badge" alt="OCI Kubernetes Engine Specialist" />
+</p>
 
-The 19 seconds assume the image is already on the host, as it is after any CI run. Rebuilding
-on a brand-new host also needs the image build (plugin download), which the CI job does.
+Plus OCI Multicloud Architect Associate, AZ-400 DevOps Engineer Expert, Azure Administrator Associate, PMP, ITIL 4 and CCNA. Oracle badges link to verified Oracle certification pages.
 
-## Licence
+<details>
+<summary><b>All 15 certifications</b></summary>
 
-MIT
+| Oracle | Microsoft | Other |
+|:--|:--|:--|
+| [OCI 2026 Certified Architect Associate](https://catalog-education.oracle.com/ords/certview/sharebadge?id=EB1550AC5B4E24CEDDC56C52F631ACB007992210F54337FAA56641749604D604) · 10/2026 | DevOps Engineer Expert AZ-400 · 10/2025 | PMP · 02/2025 |
+| [OCI 2026 Certified Observability Professional](https://catalog-education.oracle.com/pls/certview/sharebadge?id=C581B653AA56968CC77019C84BB3275A57B51A6346DECD73D564CA14D5471690) · 10/2026 | Azure Administrator Associate · 10/2025 | ITIL 4 Foundation · 11/2023 |
+| OCI Kubernetes Engine Specialist · 04/2026 | Microsoft 365 Certified Administrator Expert · 10/2021 | CCNA · 03/2013 |
+| OCI 2025 Certified Architect Associate · 12/2025 | MCSE Productivity and Cloud Platform & Infrastructure · 2016 | |
+| [OCI 2025 Certified Foundations Associate](https://catalog-education.oracle.com/pls/certview/sharebadge?id=F1DE8A815865F19D233A168F4B276B127C95004A48BEB7971CB92887067BCCF6) · 12/2025 | MCSA · 2016 | |
+| OCI Multicloud Architect Associate · 11/2025 | MCITP · 2013 | |
+
+</details>
+
+<!-- Enable once 5+ lab repos are public; until then this card shows very little.
+## Languages
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=abdulzaferdevops&layout=compact&langs_count=6&theme=transparent&hide_border=true" alt="Top languages" />
+</p>
+-->
+
+## How I work
+
+- **Plan before apply.** Idempotent Terraform; every change goes through a reviewed `plan` before it touches a tenancy.
+- **Blast radius first.** Compartments, NSGs and route tables are drawn so a mistake in one spoke stays in that spoke.
+- **Cost is a design input.** Defined tags and cost-tracking go in on day one, not after the first invoice.
+- **Docs are part of delivery.** Diagrams, runbooks and DR test notes ship with the change, or it isn't done.
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/abdulzafer2004) · [Email](mailto:abdulzafer.devops@gmail.com)
+
+**Verified Oracle certifications:** [OCI 2026 Certified Architect Associate](https://catalog-education.oracle.com/ords/certview/sharebadge?id=EB1550AC5B4E24CEDDC56C52F631ACB007992210F54337FAA56641749604D604) · [OCI 2026 Certified Observability Professional](https://catalog-education.oracle.com/pls/certview/sharebadge?id=C581B653AA56968CC77019C84BB3275A57B51A6346DECD73D564CA14D5471690) · [OCI 2025 Certified Foundations Associate](https://catalog-education.oracle.com/pls/certview/sharebadge?id=F1DE8A815865F19D233A168F4B276B127C95004A48BEB7971CB92887067BCCF6)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C74634,100:0d1117&height=100&section=footer" width="100%" alt="" />
