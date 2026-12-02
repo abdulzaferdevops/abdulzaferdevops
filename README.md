@@ -80,6 +80,33 @@ I'm a Senior OCI Engineer at **Rihal**, designing and maintaining Oracle Cloud I
 
 </details>
 
+## Client delivery: OKE hosting platform on OCI
+
+<!-- Client name, PO number and resource names sanitised: only Rihal is named publicly. The delivery repo is private, so steps are not linked. -->
+
+GitHub → Terraform → OCI dedicated region (Muscat). Delivered at Rihal for a GCC customer. Each step is one branch and one PR, with a reviewed plan, an apply and as-built evidence.
+
+| Step | What was delivered | Status |
+|:--|:--|:--|
+| `00-repo-and-state` | Private repo with one PR per step and CI checks (gitleaks, `terraform fmt/validate`, tflint); Terraform state kept remotely in an OCI Object Storage bucket, never in git | ✅ Done |
+| `01-compartments-tags` | Customer compartment tree (Hosting, Network, App, Security) with default billing tags `Billing.Customer` / `Billing.Project` | ✅ Done |
+| `02-quotas-budget` | Quotas: 8 OCPU / 32 GB E5, 1 load balancer, 1 OKE cluster; monthly budget with alerts at 80%, 100% and forecast overrun | ✅ Done |
+| `03-identity-access` | Two customer admins with MFA; four API-only service users (Velero, app, OCIR pull, CI push) with least-privilege policies scoped to the customer tree | ✅ Done |
+| `04-network` | VCN with five subnets, only the load balancer subnet public; internet, NAT and service gateways | ✅ Done |
+| `05-nsg-ip-bastion` | Four NSGs, reserved load balancer IP and NAT IP, OCI Bastion port-forwarding to the private Kubernetes API | ✅ Done |
+| `06-security-logging` | Cloud Guard, Vulnerability Scanning and Vault; VCN flow logs; audit log archive to Object Storage through Service Connector | ✅ Done |
+| `07-oke-cluster` | OKE Enhanced cluster with private API and VCN-native pod networking; 4 × E5.Flex (2 OCPU / 8 GB) nodes across three fault domains; cluster-admin binding for the customer admin group | ✅ Done |
+| `08-storage-backup` | Default block-volume storage class (Retain, expandable), four Object Storage buckets, backup policy with daily, weekly and monthly retention | ✅ Done |
+| `09-backup-automation` | Events rule and OCI Function attach the backup policy to every new block volume; daily check catches any volume without one | ✅ Done |
+| `10-monitoring-alerts` | Notifications topic; node, CPU, memory, disk, backup and Cloud Guard alarms; custom disk-usage exporter; Management Dashboards built from a spec-driven script | ✅ Done |
+| `11-validation-tests` | All 12 acceptance tests passed (backup restore verified by checksum, node failover, quota refusal, audit trail), tracked in a separate validation repo | ✅ Done |
+| `12-traefik-runbooks` | Final Traefik Service values (proxy protocol v2, flexible 100 Mbps load balancer); access runbook (Bastion and kubeconfig) and upgrade runbook | ✅ Done |
+| `13-handover` | As-Built issued and knowledge-transfer session delivered; environment handed over to the customer (11/2026) | ✅ Handed over |
+| `14-lb-check-monitoring` | Joint load balancer check with the customer (4/4 backends healthy, real client IP seen); load balancer access and error logs, 5 load balancer alarms, 5th dashboard | ✅ Done |
+| `15-boot-volume-fix` | DiskPressure incident fixed: boot volumes resized online from 50 to 100 GB on all four nodes with no restarts; node pool updated so new nodes get the same | ✅ Done |
+
+*Built entirely with Terraform through reviewed PRs; the repository is private to the customer engagement.*
+
 ## CI/CD Labs
 
 GitHub → Jenkins → Docker → Oracle Linux app server on OCI. Each lab is a working pipeline with tests, rollback and a write-up.
