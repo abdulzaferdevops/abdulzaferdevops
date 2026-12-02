@@ -107,6 +107,26 @@ GitHub → Terraform → OCI dedicated region (Muscat). Delivered at Rihal for a
 
 *Built entirely with Terraform through reviewed PRs; the repository is private to the customer engagement.*
 
+## Client delivery: custom VM observability on OCI
+
+<!-- Client name, compartment path, region code and resource names sanitised: only Rihal is named publicly. Work is private, so activities are not linked. -->
+
+OCI Compute VMs → on-VM collectors → OCI Monitoring → Alarms, Notifications and Management Dashboards. Delivered at Rihal for a GCC customer's production estate in an OCI dedicated region: native OCI only, every change planned read-only first and applied with approval.
+
+| Activity | What it demonstrates | Status |
+|:--|:--|:--|
+| `host-collector` | Linux collector 1.5.4 on 6 Ubuntu VMs: cron every minute, instance principal (no keys on the VMs), filesystem, memory, service, container and pipeline checks, 90-day log retention | ✅ Done |
+| `windows-collector` | PowerShell 5.1 collector 1.0.2 (no modules) as a SYSTEM scheduled task; same metric names as Linux so the same alarms apply; deployed and verified through Run Command with no RDP | ✅ Done |
+| `custom-metric-namespaces` | Two domain namespaces (host and pipeline); every stream carries VM name, OCID and osType, plus fsTier / tier labels; 251 streams per minute from 7 VMs | ✅ Done |
+| `prod-custom-alarms` | 26 alarms (13 Critical, 13 Warning) with split notifications per stream and subject = alarm name, routed to the PROD VM alerts topic; 86 alarms in PROD with the existing 60 | ✅ Done |
+| `management-dashboards` | 5 Unified dashboards, 64 widgets, created in one run: open on PROD, filter by VM name, show VM and boot-volume names instead of OCIDs; payload checks before upload | ✅ Done |
+| `logging-flow-logs` | PROD log group with standard names (no spaces) and a 30-day flow log on the public subnet (~0.5 GB/month); own work-request poller fixed a create timeout | ✅ Done |
+| `iam-observability-access` | Viewers, Operators and Admins groups with least-privilege policies (Operators may update, not create or delete, alarms); metric publishing limited to the two namespaces | ✅ Done |
+| `safe-change-toolkit` | Inspect → plan → apply with backups: PROD needs a flag plus a typed confirmation, deletes need a delete plan and a managed-by tag; 35 reviewed patches with unit tests | ✅ Done |
+| `evidence-and-reporting` | Customer report, Excel tracker and a 36-figure evidence pack; read-only VM evidence scripts run through Bastion (Linux) and Run Command (Windows) | ✅ Done |
+
+*Native OCI services only, no third-party agents; the work is private to the customer engagement.*
+
 ## CI/CD Labs
 
 GitHub → Jenkins → Docker → Oracle Linux app server on OCI. Each lab is a working pipeline with tests, rollback and a write-up.
