@@ -94,7 +94,7 @@ GitHub → Jenkins → Docker → Oracle Linux app server on OCI. Each lab is a 
 | [`jenkins-shared-library`](https://github.com/abdulzaferdevops/jenkins-shared-library) | Versioned `@Library` (tag-pinned), tested shell helpers, injection-safe SSH, docs-only deploy skip; first consumer Lab 1 | ✅ Done |
 | [`blue-green-nginx-deploy`](https://github.com/abdulzaferdevops/blue-green-nginx-deploy) | Blue-green behind nginx: preview-tested idle slot, zero failed requests across 630 during the switch, 1.2 s rollback, least-privilege switch via a 2-command sudo rule | ✅ Done |
 | [`jenkins-pr-checks-security-gates`](https://github.com/abdulzaferdevops/jenkins-pr-checks-security-gates) | 5 parallel PR gates (tests, gitleaks, bandit, Trivy, hadolint) reported as required GitHub status checks; protected `main`; gates run on a copy, never with Jenkins' secrets | ✅ Done |
-| `jenkins-config-as-code` | Jenkins rebuilt from code, backups to OCI Object Storage, restore drill | Planned |
+| [`jenkins-config-as-code`](https://github.com/abdulzaferdevops/jenkins-config-as-code) | Jenkins as code (pinned image, 102 pinned plugins, CasC + Job DSL, CI boot test); daily AES-256 backups to OCI Object Storage via write-only link with 7-day retention; restore drill: 19 s to a working controller | ✅ Done |
 | `cicd-observability-oci` | OCI Logging, Monitoring and Alarms for deploys | Planned |
 
 ## Docker Labs
