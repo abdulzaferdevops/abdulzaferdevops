@@ -25,7 +25,7 @@ I'm a Senior OCI Engineer at **Rihal**, designing and maintaining Oracle Cloud I
 
 ## Currently
 
-- **Day job:** OCI hub-and-spoke network architectures for enterprise customers at Rihal.
+- **Day job:** OCI hub-and-spoke network architectures and managed OKE hosting for enterprise customers at Rihal.
 - **Building to learn:** Docker on OCI (supply-chain security, Vault secrets, Container Instances) · Kubernetes on OKE (Workload Identity, GitOps, autoscaling) · a reusable Terraform module library for OCI.
 - **Open to:** Staff / Principal OCI Engineer · Platform Engineering · Cloud Architect roles. Based in Muscat; open to GCC, remote or relocation.
 - **Latest certification:** OCI 2026 Certified Architect Associate (10/2026).
@@ -49,18 +49,24 @@ I'm a Senior OCI Engineer at **Rihal**, designing and maintaining Oracle Cloud I
      Muscat + "bank" + exact dates + LinkedIn may still identify the employer; drop the dates if that matters.
      Add outcome numbers (downtime, RTO/RPO, mailbox counts) here when you can publish them. -->
 
-**1 · On-premises to OCI migration** · 04/2023 → 12/2023
+**1 · Managed Kubernetes hosting in an OCI dedicated region** · 11/2026
+     Once signed off, add measured results here (validation tests passed, restore time, failover). -->
+- **Problem:** A customer needed production Kubernetes hosting in Rihal's OCI dedicated region in Muscat, with tight cost and access controls and an 8×5 managed-service handover.
+- **What I did:** Built the environment in Terraform (remote state in Object Storage) from the approved HLD/LLD: compartment tree with quotas, budget alerts and default billing tags; a private-by-default VCN where only the load balancer subnet faces the internet; a private-endpoint OKE Enhanced cluster (VCN-native pods, four E5 nodes across three fault domains) reached only through OCI Bastion; least-privilege API-only service users for OCIR and S3-compatible Object Storage; daily, weekly and monthly volume backups attached automatically to every new volume by an Events rule and Function; Cloud Guard, Vulnerability Scanning, Vault, flow logs, audit archiving and alarms.
+- **Outcome:** A segmented, quota-capped hosting platform with a 12-test validation plan (node failover, backup and restore, quota enforcement, audit trail), an as-built record and an upgrade runbook handed to the customer.
+
+**2 · On-premises to OCI migration** · 04/2023 → 12/2023
 - **Problem:** A GCC bank needed 50+ critical servers and applications moved from on-premises into OCI.
 - **What I did:** Core infrastructure team member on the migration.
 - **Outcome:** 50+ critical servers and applications running on OCI.
 
-**2 · Core banking compute platform on OCI** · 06/2024 → 04/2025
+**3 · Core banking compute platform on OCI** · 06/2024 → 04/2025
 <!-- Your brief named Temenos T24. Restore "Temenos T24 core banking" only if cleared; it helps search. -->
 - **Problem:** A regulated core banking platform needed OCI compute and networking built for high availability and security compliance.
 - **What I did:** Built Windows, Oracle Linux and Ubuntu servers; designed secure VCNs, subnets and routing with segmentation and firewall rules.
 - **Outcome:** A segmented, firewalled OCI foundation for the core banking workload.
 
-**3 · Virtualisation estate, 100+ VMs** · VMware vSphere and Hyper-V
+**4 · Virtualisation estate, 100+ VMs** · VMware vSphere and Hyper-V
 - **Problem:** A hybrid VMware / Azure / OCI estate needed its on-premises virtualisation layer to stay resilient, secure and performant.
 - **What I did:** Designed, implemented and ran vSphere and Hyper-V estates of 100+ VMs.
 - **Outcome:** The on-premises platform that hybrid and OCI workloads were built alongside.
@@ -68,12 +74,12 @@ I'm a Senior OCI Engineer at **Rihal**, designing and maintaining Oracle Cloud I
 <details>
 <summary><b>Earlier: hybrid identity and messaging (Microsoft 365, Exchange)</b></summary>
 
-**4 · Hybrid Microsoft 365 E5 deployment** · 01/2024 → 04/2024
+**5 · Hybrid Microsoft 365 E5 deployment** · 01/2024 → 04/2024
 - **Problem:** On-premises AD and Microsoft 365 needed one identity and security model.
 - **What I did:** Integrated on-premises AD with Azure AD; configured federation, Conditional Access, Intune, Defender, SSO and DLP.
 - **Outcome:** Hybrid identity with SSO and Conditional Access across on-premises and cloud.
 
-**5 · Exchange on-premises to Exchange Online migration (led)** · 01/2020 → 04/2021
+**6 · Exchange on-premises to Exchange Online migration (led)** · 01/2020 → 04/2021
 - **Problem:** On-premises Exchange had to move to Exchange Online without losing mail flow or sender reputation.
 - **What I did:** Led the migration: Azure AD Connect, staged and batch moves, mail-flow cutover, SPF/DKIM/DMARC.
 - **Outcome:** Mailboxes on Exchange Online with authenticated mail flow (SPF/DKIM/DMARC).
